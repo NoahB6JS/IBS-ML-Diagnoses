@@ -18,7 +18,21 @@ With a doctors consultation on your bowel problems, there are four main IBS subt
 
 
 
+**Questionnaire: **
+
 
 For the software to diagnose the patient, it will ask several questions to build a portfolio presented to the modal.
 
 **The questions:**
+
+1. How old are you?
+2. What is your sex?
+3. How many days per week do you experience abdominal pain?
+4. How severe is your abdominal pain (0–10)?
+5. How many days per week do you experience bloating?
+6. How many bowel movements do you have per week?
+7. What is your usual Bristol stool type (1–7)?
+8. Is your abdominal pain related to bowel movements?
+9. Have you noticed a change in bowel movement frequency?
+10. Have you noticed a change in stool appearance?
+11. How long have you experienced these symptoms?
