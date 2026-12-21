@@ -20,7 +20,6 @@ patient = pd.DataFrame([{
 }])
 
 
-
 patient = patient.drop(columns=["participant_id", "ibs_label", "ibs_subtype_proxy"],errors="ignore")
 
 
