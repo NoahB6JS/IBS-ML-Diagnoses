@@ -39,7 +39,12 @@ def submit():
     patient = patient.reindex(columns=model.feature_names_in_, fill_value=0)
 
     prediction = model.predict(patient)
-    result = "IBS positive" if prediction[0] == 1 else "IBS negative"
+    if prediction[0] == 1:
+        result = ("Your answers match the pattern seen in IBS. "
+                  "Booking an appointment with your GP is recommened to discuss your symptoms.")
+    else:
+        result = ("Your answers suggest IBS is unlikely, but this does not rule it out. "
+                  "If your symptoms continue or worry you, please speak to your GP.")
     return jsonify(ok=True, result=result)
 
 if __name__ == "__main__":

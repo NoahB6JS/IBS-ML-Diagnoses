@@ -1,0 +1,6 @@
+age_years,sex,abdominal_pain_frequency,abdominal_pain_severity,bloating_frequency,bowel_movements_per_week,bristol_stool_type,pain_related_to_bowel_movements,change_in_stool_frequency,change_in_stool_appearance,symptom_duration_months
+20,Male,3,7,5,20,5,1,1,1,42
+20,Male,0,0,2,17,4,0,0,1,12
+40,Male,0,0,0,10,4,1,1,1,33
+20,Male,5,5,4,31,2,1,1,1,31
+20,Male,2,0,2,18,4,0,0,0,11
