@@ -56,7 +56,8 @@ def submit():
 
         w.writerow([data[c] for c in COLUMNS])
 
-    # Map website names to training dataset names
+    
+    
     patient_data = {
         "age_years": data["age_years"],
         "sex": data["sex"],
@@ -71,31 +72,23 @@ def submit():
         "symptom_duration_months": data["symptom_duration_months"]
     }
 
-    # Create patient DataFrame
+   
     patient = pd.DataFrame([patient_data])
-
-    # One-hot encode categorical features
+    
     patient = pd.get_dummies(patient, dtype=int)
 
-    # Match model training columns
+    
     patient = patient.reindex(
         columns=model.feature_names_in_,
         fill_value=0
     )
 
-    # Debug output
-    print("\nPATIENT INPUT:")
-    print(patient.to_string())
 
-    print("\nMODEL CLASSES:")
-    print(model.classes_)
 
-    # Generate prediction
+   
     prediction = model.predict(patient)
-
-    result = str(prediction[0])
-
-    print("\nPREDICTION:", result)
+    diagnoses = str(prediction[0])
+    result = ("Your results suggest: ", diagnoses)
 
     return jsonify(ok=True, result=result)
 
