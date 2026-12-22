@@ -17,9 +17,7 @@ With a doctors consultation on your bowel problems, there are four main IBS subt
 - PDV-IBS: symptoms persist after diverticulitis treatment. ⁠
 
 
-
-
-For the software to diagnose the patient, it will ask several questions to build a portfolio presented to the modal.
+For the software to diagnose the patient, it will ask several questions to build a portfolio presented to the model.
 
 **The questions:**
 
