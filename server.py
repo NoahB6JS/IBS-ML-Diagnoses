@@ -80,19 +80,35 @@ def submit():
         fill_value=0
     )
 
+    
+    probabilities = model.predict_proba(patient)[0]
 
+    probability_data = {
+    str(label): round(float(prob) * 100, 2)
+    for label, prob in zip(model.classes_, probabilities) }
+    
+    
 
    
     prediction = model.predict(patient)
     diagnoses = str(prediction[0])
     if diagnoses == "Not_IBS_by_simulated_RomeIV":
         result = ("Your results suggest you dont have IBS")
-        
+    elif diagnoses == "IBS-C":
+        result = ("Your results suggest you have IBS-C")
+    elif diagnoses == "IBS-D":
+        result = ("Your results suggest you have IBS-D")
+    elif diagnoses == "IBS-U":
+        result = ("Your results suggest you have IBS-U")
+    elif diagnoses == "IBS-M":
+        result = ("Your results suggest you have IBS-M")   
     else:
-        result = ("Your results suggest: ", diagnoses)
+        result = ("ERROR")
 
-    return jsonify(ok=True, result=result)
+    return jsonify(result=result,probabilities=probability_data)
 
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+

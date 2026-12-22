@@ -27,9 +27,8 @@ patient = pd.get_dummies(patient, dtype=int)
 patient = patient.reindex(columns=model.feature_names_in_,fill_value=0)
 
 ##############################################################
-prediction = model.predict(patient) #Final prediction
+probabilities = model.predict_proba(patient)[0]
 
-if prediction[0] == 1: #        1:positive, 0:negative
-    print("Prediction: IBS positive")
-else:
-    print("Prediction: IBS negative")
+probability_data = {
+    str(label): round(float(prob) * 100, 2)
+    for label, prob in zip(model.classes_, probabilities)}
