@@ -9,20 +9,19 @@ database_name = "/Users/noahjsblanchard/Documents/University/Computer science/Gi
 
 database = pd.read_csv(database_name)
 
-# 1. Define the input features
+
 X = database.drop(columns=[
     "participant_id",
     "ibs_label",
     "ibs_subtype_proxy"
 ])
 
-# 2. Define the new target
-y = database["ibs_subtype_proxy"]
 
-# 3. Convert categorical input features into numerical values
+y = database["ibs_subtype_proxy"]
 X = pd.get_dummies(X, dtype=int)
 
-# 4. Split the dataset
+
+
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -54,3 +53,5 @@ print(confusion_matrix(
 
 # 8. Save the model
 joblib.dump(model, "ibs_multiclass_model.pkl")
+
+

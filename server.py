@@ -5,6 +5,8 @@ import os
 import joblib
 import pandas as pd
 
+from probability_charts import create_graph
+
 from flask import Flask, request, send_from_directory, jsonify
 
 COLUMNS = [
@@ -24,6 +26,16 @@ COLUMNS = [
 FILE = "responses.csv"
 
 model = joblib.load("ibs_multiclass_model.pkl")
+
+def ibs_prob(patient):
+        
+        probabilities = model.predict_proba(patient)[0]
+
+        probability_data = {
+        str(label): round(float(prob) * 100, 2)
+        for label, prob in zip(model.classes_, probabilities) }
+        print("PROBABILITY CALCULATED")
+        return probability_data
 
 app = Flask(__name__)
 
@@ -81,11 +93,6 @@ def submit():
     )
 
     
-    probabilities = model.predict_proba(patient)[0]
-
-    probability_data = {
-    str(label): round(float(prob) * 100, 2)
-    for label, prob in zip(model.classes_, probabilities) }
     
     
 
@@ -105,7 +112,11 @@ def submit():
     else:
         result = ("ERROR")
 
-    return jsonify(result=result,probabilities=probability_data)
+    probability_data = ibs_prob(patient)
+
+    create_graph(probability_data)
+    
+    return jsonify(result=result,probabilities=probability_data,graph_url="/static/probability_graph.png")
 
 
 if __name__ == "__main__":
