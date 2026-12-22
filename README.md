@@ -34,3 +34,14 @@ For the software to diagnose the patient, it will ask several questions to build
 9. Have you noticed a change in bowel movement frequency?
 10. Have you noticed a change in stool appearance?
 11. How long have you experienced these symptoms?
+
+
+**Before final web development is made I wanted a simple UI which made gathering details and getting results possible.**
+
+Input:
+<img width="1439" height="726" alt="image" src="https://github.com/user-attachments/assets/5f4fa45a-3352-43ec-9b75-1dfcc5936e5d" />
+
+Output:
+<img width="1439" height="393" alt="Screenshot 2026-12-21 at 14 24 56" src="https://github.com/user-attachments/assets/bfe15d73-1b66-4077-8950-5589cab103e5" />
+
+
