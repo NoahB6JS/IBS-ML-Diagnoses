@@ -35,3 +35,29 @@ For the software to diagnose the patient, it will ask several questions to build
 
 
 
+**The models current capabilities:**
+
+
+
+**The model dataset:**
+- The dataset was firstly constructed by an AI agent before I could get access to a real set of records. Doing so made the training to web development process faster as it left time to get the code written even if I didnt have a real database.
+- The AI dataset is made up of 2,500 records with 11 input variables.
+Extra information:
+- Dataset type: Simulated
+- Classification: Multinomial
+- Classes: 4
+
+  
+
+**ML Methodology:**
+The model itself used logistic regression to perform multi-class classification. It was trained on a split of 80/20 for training and testing the model.
+For the output the program used the predict() function to choose the highest probable result.
+
+**Current limitations:**
+This is the current performance the model is working at in its first run. Changes will be made to improve accuracy as this is its major limitation.
+<img width="827" height="228" alt="image" src="https://github.com/user-attachments/assets/a954afcf-13ca-4f0c-8b4e-08b7a9f91ec0" />
+
+
+
+
+
