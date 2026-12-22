@@ -1,6 +1,4 @@
 
-# Run with: python server.py
-# Open: http://localhost:5000
 
 import csv
 import os
@@ -25,7 +23,6 @@ COLUMNS = [
 
 FILE = "responses.csv"
 
-# Load the trained multiclass model
 model = joblib.load("ibs_multiclass_model.pkl")
 
 app = Flask(__name__)
@@ -88,7 +85,11 @@ def submit():
    
     prediction = model.predict(patient)
     diagnoses = str(prediction[0])
-    result = ("Your results suggest: ", diagnoses)
+    if diagnoses == "Not_IBS_by_simulated_RomeIV":
+        result = ("Your results suggest you dont have IBS")
+        
+    else:
+        result = ("Your results suggest: ", diagnoses)
 
     return jsonify(ok=True, result=result)
 
