@@ -41,3 +41,5 @@ age_years,sex,abdominal_pain_frequency,abdominal_pain_severity,bloating_frequenc
 21,Male,0,0,0,17,4,0,0,0,23
 20,Male,0,0,0,18,4,0,0,1,12
 20,Male,0,0,7,7,4,0,0,0,0
+21,Male,1,1,0,16,4,0,0,1,23
+20,Male,1,7,4,22,2,0,1,1,19
