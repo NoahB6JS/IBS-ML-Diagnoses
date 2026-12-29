@@ -37,6 +37,7 @@ For the software to diagnose the patient, it will ask several questions to build
 
 **The models current capabilities:**
 
+<img width="758" height="695" alt="image" src="https://github.com/user-attachments/assets/51fa0206-a5ed-463b-95be-11ee396f6d15" />
 
 
 **The model dataset:**
