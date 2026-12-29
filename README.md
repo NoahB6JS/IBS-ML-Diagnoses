@@ -55,6 +55,8 @@ For the output the program used the predict() function to choose the highest pro
 
 **Current limitations:**
 This is the current performance the model is working at in its first run. Changes will be made to improve accuracy as this is its major limitation.
+
+With each number being the patient used and whether or not it was correct.
 <img width="827" height="228" alt="image" src="https://github.com/user-attachments/assets/a954afcf-13ca-4f0c-8b4e-08b7a9f91ec0" />
 
 
